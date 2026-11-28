@@ -25,3 +25,5 @@ preferred-citation:
       given-names: Antonio
   journal: "Urban Informatics"
   year: 2026
+repository: "https://github.com/<tuo-account>/context-aware-lorawan-planning"
+doi: "10.5281/zenodo.24626554"
