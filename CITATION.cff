@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this material, please cite the paper below."
+title: "Context-aware LoRaWAN planning: algorithmic specification and benchmark results"
+authors:
+  - family-names: Giacobbe
+    given-names: Maurizio
+  - family-names: Ficili
+    given-names: Ilenia
+  - family-names: Zanafi
+    given-names: Sarah
+  - family-names: Puliafito
+    given-names: Antonio
+license: CC-BY-4.0
+preferred-citation:
+  type: article
+  title: "Leveraging Urban Informatics for Wireless Infrastructure Planning: A Methodological Framework for Morphologically Complex Built Environments"
+  authors:
+    - family-names: Giacobbe
+      given-names: Maurizio
+    - family-names: Ficili
+      given-names: Ilenia
+    - family-names: Zanafi
+      given-names: Sarah
+    - family-names: Puliafito
+      given-names: Antonio
+  journal: "Urban Informatics"
+  year: 2026

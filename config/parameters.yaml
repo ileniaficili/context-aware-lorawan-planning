@@ -1,0 +1,68 @@
+# Parameters of the Caltanissetta case study (paper, Tables 4 and 5).
+# Lengths in metres, powers in dBm, gains and losses in dB.
+
+study_area:
+  centre: {name: "Piazza Mercato Grazia, Caltanissetta", lat: 37.49206, lon: 14.06178}
+  radius_m: 1000
+  projected_crs: "EPSG:32633"     # UTM zone 33N; local x/y relative to the centre
+
+demand:
+  grid_step_m: 25                 # delta in Definition 1
+  outdoor_only: true              # grid points inside building footprints are discarded
+
+candidates:
+  min_building_area_m2: 120
+  min_spacing_m: 80
+  antenna_above_roof_m: 3
+  ranking: "building height, descending (ties: footprint area, descending)"
+  fixed_sites:
+    - {id: g_munic, x: 85.0, y: -205.0, antenna_height_m: 15.0, cost: 0.1}     # existing municipal asset
+    - {id: g_tall_capuana, x: -225.47, y: 268.10, antenna_height_m: 27.0, cost: 1.0}
+    - {id: g_square, x: 0.0, y: 0.0, antenna_height_m: 8.0, cost: 1.5}           # street level (pole)
+  cost_new_rooftop: 1.0
+
+radio:
+  frequency_mhz: 868
+  bandwidth_khz: 125
+  end_device: {tx_power_dbm: 14, antenna_gain_dbi: 2, antenna_height_m: 6}
+  gateway:    {tx_power_dbm_mesh: 27, antenna_gain_dbi: 11.4}
+  noise_floor_dbm: -117.03        # -174 + 10 log10(125e3) + NF, NF = 6 dB
+  max_device_gateway_distance_m: 900   # d_max
+  max_mesh_distance_m: 3000
+  mesh_rssi_threshold_dbm: -125
+
+sf_thresholds:                    # Table 5 (SX1276, BW = 125 kHz)
+  # SF: [sensitivity_dbm, snr_threshold_db]
+  7:  [-123.0,  -7.5]
+  8:  [-126.0, -10.0]
+  9:  [-129.0, -12.5]
+  10: [-132.0, -15.0]
+  11: [-134.5, -17.5]
+  12: [-137.0, -20.0]
+
+propagation:
+  baseline_models: [okumura_hata, cost231_hata, itu_r_p1812]
+  okumura_hata: {min_distance_m: 50}          # distance clamp for log(d)
+  cost231_hata: {c_m_db: [0, 3]}              # paper scenario C uses 3 dB
+  itu_r_p1812: {profile_step_m: 25, clutter_height_m: 0, time_percentage: 50}
+  nlos:
+    diffraction: "Deygout multi-knife-edge over intersected buildings (ITU-R P.526)"
+    penetration: {wall_loss_db: 7.0, internal_attenuation_db_per_m: 0.15}   # ITU-R P.2040
+    combination: "min(L_diff, L_pen)"
+    cap_db: 40
+  terrain:
+    method: "Bullington single equivalent knife-edge (ITU-R P.526)"
+    profile_step_m: 25
+    cap_db: 30
+    applies_to: [okumura_hata, cost231_hata]    # P.1812 includes terrain diffraction
+
+optimization:
+  coverage_target_alpha: 0.95
+  require_mesh_connectivity: true
+  method: "Greedy-Repair-Prune"
+
+scenarios:
+  A: {baseline: okumura_hata, terrain: false}
+  B: {baseline: okumura_hata, terrain: true}
+  C: {baseline: cost231_hata, c_m_db: 3, terrain: false}
+  D: {baseline: itu_r_p1812, terrain: "inside P.1812"}

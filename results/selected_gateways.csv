@@ -1,0 +1,5 @@
+scenario,baseline,terrain,selected_sites,coverage_all_SF_pct,cost
+A,Okumura-Hata,no,g_munic g0002 g0004,98.7,2.1
+B,Okumura-Hata,Bullington,g_munic g0002 g0089,98.49,2.1
+C,COST-231 Hata (C_m=3 dB),no,g_munic g0002 g0004,98.7,2.1
+D,ITU-R P.1812,P.1812,g_munic g0002 g0004,98.7,2.1
